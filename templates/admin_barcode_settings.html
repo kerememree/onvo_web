@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONVO | Barkod Ayarları</title>
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='uploads/download.png') }}" type="image/png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #343a40;
+            /* Koyu gri navbar */
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 30px;
+            /* Logo yüksekliği */
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .btn-outline-danger-custom {
+            color: #dc3545;
+            border-color: #dc3545;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .btn-outline-danger-custom:hover {
+            background-color: #dc3545;
+            color: #ffffff;
+        }
+
+        .btn-secondary-custom {
+            background-color: #6c757d;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: #5a6268;
+            transform: translateY(-1px);
+            color: #ffffff;
+        }
+
+        .btn-primary-custom {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+
+        .btn-primary-custom:active {
+            transform: translateY(0);
+        }
+
+        .btn-success-custom {
+            background-color: #28a745;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-success-custom:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+            color: #ffffff;
+        }
+
+        .btn-danger-custom {
+            background-color: #dc3545;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-danger-custom:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background-color: #e9ecef;
+            /* Açık gri başlık */
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #343a40;
+            margin-bottom: 5px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+        }
+
+        .alert {
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .table thead {
+            background-color: #343a40;
+            color: #ffffff;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+            padding: 12px 15px;
+        }
+
+        h2 {
+            color: #343a40;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .input-group .btn {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('admin_dashboard') }}">
+                <img src="{{ url_for('static', filename='uploads/download.png') }}" alt="ONVO Logo">
+                ONVO Arıza Kayıt Sistemi
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="navbar-text me-3">
+                    👤 {{ admin_user }}
+                </span>
+                <a href="/admin_logout" class="btn btn-outline-danger-custom btn-sm">Çıkış</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>⚙️ Barkod Alanı Ayarları</h2>
+            <a href="/admin_dashboard" class="btn btn-secondary-custom btn-sm">Admin Paneline Dön</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Yeni Barkod Ayarı Ekle / Düzenle</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_barkod_ayarlari') }}">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="kategoriSelect" class="form-label">Kategori:</label>
+                            <select name="kategori_adi" id="kategoriSelect" class="form-select" required>
+                                <option value="">Kategori Seçin</option>
+                                {% for kategori in urun_kategorileri.keys() %}
+                                <option value="{{ kategori }}">{{ kategori }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="altKategoriSelect" class="form-label">Model (Opsiyonel):</label>
+                            <select name="alt_kategori_adi" id="altKategoriSelect" class="form-select">
+                                <option value="">Tümü (Kategori Varsayılanı)</option>
+                                <!-- JavaScript ile doldurulacak -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Barkod Alanları:</label>
+                        <div id="barkod-alanlari-container">
+                            <!-- Dinamik olarak eklenecek alanlar -->
+                        </div>
+                        <button type="button" class="btn btn-success-custom btn-sm mt-2" onclick="addField()">+ Alan
+                            Ekle</button>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary-custom">Ayarları Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Mevcut Barkod Ayarları</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Kategori</th>
+                                <th>Model</th>
+                                <th>Tanımlı Alanlar</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ayar in ayarlar %}
+                            <tr>
+                                <td>{{ ayar[0] }}</td>
+                                <td>{{ ayar[1] if ayar[1] else 'Genel' }}</td>
+                                <td>
+                                    {% set alanlar = ayar[2] | from_json %}
+                                    {% for alan in alanlar %}
+                                    <span class="badge bg-secondary me-1 mb-1">{{ alan.name }}</span>
+                                    {% endfor %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('sil_barkod_ayari', kategori_adi=ayar[0], alt_kategori_adi=ayar[1] if ayar[1] else '_') }}"
+                                        class="btn btn-danger-custom btn-sm"
+                                        onclick="return confirm('Bu barkod ayarını silmek istediğinizden emin misiniz?');">Sil</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const urunKategorileri = {{ urun_kategorileri | tojson }};
+        const kategoriSelect = document.getElementById('kategoriSelect');
+        const altKategoriSelect = document.getElementById('altKategoriSelect');
+        const barkodAlanlariContainer = document.getElementById('barkod-alanlari-container');
+        let fieldCount = 0; // Mevcut alan sayısını takip etmek için
+
+        // Fonksiyon: Yeni bir barkod alanı ekler
+        function addField(initialValue = '') {
+            fieldCount++;
+            const div = document.createElement('div');
+            div.className = 'input-group mb-2';
+            div.innerHTML = `
+                <input type="text" name="alan_${fieldCount}" class="form-control" value="${initialValue}" placeholder="Örn: Barkod ${fieldCount}" required>
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeField(this)">-</button>
+            `;
+            barkodAlanlariContainer.appendChild(div);
+        }
+
+        // Fonksiyon: Bir barkod alanını kaldırır
+        function removeField(button) {
+            const divToRemove = button.parentNode;
+            barkodAlanlariContainer.removeChild(divToRemove);
+        }
+
+        // Fonksiyon: Kategoriye göre alt kategorileri (modelleri) günceller
+        function updateAltKategorilerForAdminSettings(selectedKategori) {
+            altKategoriSelect.innerHTML = '<option value="">Tümü (Kategori Varsayılanı)</option>';
+            if (urunKategorileri[selectedKategori]) {
+                urunKategorileri[selectedKategori].forEach(alt => {
+                    const opt = document.createElement('option');
+                    opt.value = alt;
+                    opt.textContent = alt;
+                    altKategoriSelect.appendChild(opt);
+                });
+            }
+        }
+
+        // Event Listener: Kategori değiştiğinde alt kategorileri güncelle
+        kategoriSelect?.addEventListener('change', () => {
+            updateAltKategorilerForAdminSettings(kategoriSelect.value);
+            // Kategori değiştiğinde dinamik alanları temizle
+            barkodAlanlariContainer.innerHTML = '';
+            fieldCount = 0;
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sayfa yüklendiğinde, eğer bir kategori seçiliyse alt kategorileri doldur
+            if (kategoriSelect.value) {
+                updateAltKategorilerForAdminSettings(kategoriSelect.value);
+            }
+
+            // Mevcut ayarları form alanlarına yükle (eğer düzenleme modundaysak)
+            // Bu kısım, henüz düzenleme özelliği olmadığı için şu an için pasif kalacak.
+            // Ancak gelecekte bir düzenleme özelliği eklenirse burada kullanılabilir.
+        });
+    </script>
+</body>
+
+</html>

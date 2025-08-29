@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONVO | Yönetici Paneli</title>
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='uploads/download.png') }}" type="image/png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #343a40;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 30px;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .btn-outline-danger-custom {
+            color: #dc3545;
+            border-color: #dc3545;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .btn-outline-danger-custom:hover {
+            background-color: #dc3545;
+            color: #ffffff;
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background-color: #e9ecef;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+        }
+
+        .card-body h5 {
+            color: #343a40;
+            font-weight: 600;
+        }
+
+        .card-body p {
+            color: #6c757d;
+        }
+
+        .icon-large {
+            font-size: 2.5rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .text-primary-custom {
+            color: #007bff !important;
+        }
+
+        .text-success-custom {
+            color: #28a745 !important;
+        }
+
+        .text-info-custom {
+            color: #17a2b8 !important;
+        }
+
+        .text-warning-custom {
+            color: #ffc107 !important;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .table thead {
+            background-color: #343a40;
+            color: #ffffff;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+            padding: 12px 15px;
+        }
+
+        h2 {
+            color: #343a40;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .list-group-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+
+        .list-group-item:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('admin_dashboard') }}">
+                <img src="{{ url_for('static', filename='uploads/download.png') }}" alt="ONVO Logo">
+                ONVO Arıza Kayıt Sistemi (Admin)
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_users_list') }}">Kullanıcıları Yönet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_band_sefi_list') }}">Bant Şeflerini Yönet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_all_barkods') }}">Tüm Barkod Kayıtları</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_barkod_ayarlari') }}">Barkod Ayarları</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="navbar-text me-3">
+                        👤 {{ admin_user }}
+                    </span>
+                    <a href="/admin_logout" class="btn btn-outline-danger-custom btn-sm">Çıkış</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        <h2 class="mb-4">Yönetici Paneli</h2>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-users icon-large text-primary-custom"></i>
+                        <h5 class="card-title">Toplam Kullanıcı</h5>
+                        <p class="card-text fs-4">{{ total_users }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-barcode icon-large text-success-custom"></i>
+                        <h5 class="card-title">Toplam Barkod Kaydı</h5>
+                        <p class="card-text fs-4">{{ total_barkods }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line icon-large text-info-custom"></i>
+                        <h5 class="card-title">Bu Ay Kaydedilen</h5>
+                        <p class="card-text fs-4">{{ registered_monthly }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-alt icon-large text-warning-custom"></i>
+                        <h5 class="card-title">Bu Yıl Kaydedilen</h5>
+                        <p class="card-text fs-4">{{ registered_yearly }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Kategoriye Göre Barkod Sayıları
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for category, count in category_counts %}
+                            <li class="list-group-item">
+                                <span>{{ category }}</span>
+                                <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                            </li>
+                            {% else %}
+                            <li class="list-group-item">Henüz barkod kaydı bulunmamaktadır.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Son 5 Barkod Kaydı
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for barkod in latest_barkods %}
+                            <li class="list-group-item">
+                                <div>
+                                    <strong>ID:</strong> {{ barkod.id }} <br>
+                                    <strong>Tarih:</strong> {{ barkod.tarih }} <br>
+                                    <strong>Kategori:</strong> {{ barkod.kategori }} - {{ barkod.alt_kategori if
+                                    barkod.alt_kategori else 'Genel' }} <br>
+                                    <strong>Mamul:</strong> {{ barkod.mamul }} <br>
+                                    <strong>Görüntü Aktarıcı:</strong> {{ barkod.goruntu }} <br>
+                                    <strong>Anakart:</strong> {{ barkod.anakart }}
+                                </div>
+                            </li>
+                            {% else %}
+                            <li class="list-group-item">Henüz barkod kaydı bulunmamaktadır.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Bant Şefi Kullanıcıları
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for band_sefi in band_sefi_users %}
+                            <li class="list-group-item">
+                                <span>{{ band_sefi[0] }}</span>
+                                <span class="badge bg-secondary rounded-pill">{{ band_sefi[1] }}</span>
+                            </li>
+                            {% else %}
+                            <li class="list-group-item">Henüz bant şefi kullanıcısı bulunmamaktadır.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <!-- Buraya başka bir kart eklenebilir veya boş bırakılabilir -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

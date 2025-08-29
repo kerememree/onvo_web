@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONVO | Bant Şefi Kullanıcıları (Admin)</title>
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='uploads/download.png') }}" type="image/png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #343a40;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 30px;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .btn-outline-danger-custom {
+            color: #dc3545;
+            border-color: #dc3545;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .btn-outline-danger-custom:hover {
+            background-color: #dc3545;
+            color: #ffffff;
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background-color: #e9ecef;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .table thead {
+            background-color: #343a40;
+            color: #ffffff;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+            padding: 12px 15px;
+        }
+
+        .btn-warning-custom {
+            background-color: #ffc107;
+            color: #212529;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.875rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-warning-custom:hover {
+            background-color: #e0a800;
+            color: #212529;
+        }
+
+        .btn-danger-custom {
+            background-color: #dc3545;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.875rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-danger-custom:hover {
+            background-color: #c82333;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('admin_dashboard') }}">
+                <img src="{{ url_for('static', filename='uploads/download.png') }}" alt="ONVO Logo">
+                ONVO Arıza Kayıt Sistemi (Admin)
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_users_list') }}">Kullanıcıları Yönet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ url_for('admin_band_sefi_list') }}">Bant
+                            Şeflerini Yönet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_all_barkods') }}">Tüm Barkod Kayıtları</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_barkod_ayarlari') }}">Barkod Ayarları</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="navbar-text me-3">
+                        👤 {{ admin_user }}
+                    </span>
+                    <a href="/admin_logout" class="btn btn-outline-danger-custom btn-sm">Çıkış</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                Bant Şefi Kullanıcıları
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Kullanıcı Adı</th>
+                                <th>E-posta</th>
+                                <th>Atanan Kategori</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for band_sefi in band_sefi_users %}
+                            <tr>
+                                <td>{{ band_sefi[0] }}</td>
+                                <td>{{ band_sefi[1] }}</td>
+                                <td>{{ band_sefi[2] }}</td>
+                                <td>{{ band_sefi[3] if band_sefi[3] else 'Belirtilmemiş' }}</td>
+                                <td>
+                                    <a href="{{ url_for('admin_edit_band_sefi', band_sefi_id=band_sefi[0]) }}"
+                                        class="btn btn-warning-custom btn-sm me-1">Düzenle</a>
+                                    <a href="{{ url_for('admin_delete_band_sefi', band_sefi_id=band_sefi[0]) }}"
+                                        class="btn btn-danger-custom btn-sm"
+                                        onclick="return confirm('Bu bant şefini silmek istediğinizden emin misiniz?');">Sil</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

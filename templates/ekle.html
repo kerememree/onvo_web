@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONVO | Kayıt Düzenle</title>
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='uploads/download.png') }}" type="image/png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #343a40;
+            /* Koyu gri navbar */
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 30px;
+            /* Logo yüksekliği */
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .btn-outline-danger-custom {
+            color: #dc3545;
+            border-color: #dc3545;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .btn-outline-danger-custom:hover {
+            background-color: #dc3545;
+            color: #ffffff;
+        }
+
+        .btn-secondary-custom {
+            background-color: #6c757d;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary-custom {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+
+        .btn-primary-custom:active {
+            transform: translateY(0);
+        }
+
+        .btn-info-custom {
+            background-color: #17a2b8;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-info-custom:hover {
+            background-color: #138496;
+            transform: translateY(-1px);
+        }
+
+        .btn-success-custom {
+            background-color: #28a745;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-success-custom:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger-custom {
+            background-color: #dc3545;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-danger-custom:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background-color: #e9ecef;
+            /* Açık gri başlık */
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #343a40;
+            margin-bottom: 5px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+        }
+
+        .alert {
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #343a40;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        video,
+        canvas,
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        #kamera-alani {
+            display: none;
+            border: 1px solid #dee2e6;
+            margin-top: 15px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .image-preview {
+            max-width: 250px;
+            height: auto;
+            display: block;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand"
+                href="{{ url_for('dashboard') if 'user' in session else url_for('admin_dashboard') }}">
+                <img src="{{ url_for('static', filename='uploads/download.png') }}" alt="ONVO Logo">
+                ONVO Arıza Kayıt Sistemi
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="navbar-text me-3">
+                    👤 {% if 'user' in session %}{{ session['user'] }}{% elif 'admin_user' in session %}{{
+                    session['admin_user'] }}{% endif %}
+                </span>
+                <a href="{{ url_for('logout') if 'user' in session else url_for('admin_logout') }}"
+                    class="btn btn-outline-danger-custom btn-sm">Çıkış</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h3>📸 Kayıt Düzenle (ID: {{ kayit_id }})</h3>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        <div class="card">
+            <div class="card-header">
+                Kayıt Bilgileri ve Görsel
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="kayit_id" value="{{ kayit_id }}">
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Kategori:</label>
+                            <input type="text" class="form-control" value="{{ kategori }}" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Model:</label>
+                            <input type="text" class="form-control" value="{{ alt_kategori if alt_kategori else '-' }}"
+                                readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="arizaTuruSelect" class="form-label">Arıza Türü:</label>
+                            <select class="form-select" id="arizaTuruSelect" name="ariza_turu">
+                                <option value="">Arıza Türü Seçin</option>
+                                {% for option in ariza_turu_secenekleri %}
+                                <option value="{{ option }}" {% if secilen_ariza_turu==option %}selected{% endif %}>{{
+                                    option }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3" id="dynamic-barcode-fields-ekle">
+                            <!-- Dinamik barkod alanları buraya gelecek -->
+                            {% for field in dynamic_barcode_fields %}
+                            <div class="mb-3">
+                                <label for="dynamic_barkod_{{ field.id }}" class="form-label">{{ field.name }}:</label>
+                                <input type="text" name="dynamic_barkod_{{ field.id }}"
+                                    id="dynamic_barkod_{{ field.id }}" class="form-control barcode-input"
+                                    value="{{ field.value }}" required>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3" id="digerArizaAciklamaDiv"
+                            style="display: {% if secilen_ariza_turu == 'Diğer' %}block{% else %}none{% endif %};">
+                            <label for="digerArizaAciklama" class="form-label">Diğer Arıza Açıklaması:</label>
+                            <textarea class="form-control" id="digerArizaAciklama" name="diger_ariza_aciklama" rows="2"
+                                {% if secilen_ariza_turu=='Diğer' %}required{% endif
+                                %}>{{ diger_ariza_aciklama if diger_ariza_aciklama else '' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Mevcut Görsel:</label>
+                            {% if gorsel %}
+                            <img src="{{ url_for('static', filename='uploads/' + gorsel) }}" alt="Mevcut Görsel"
+                                class="img-fluid image-preview">
+                            {% else %}
+                            <p>Görsel Yüklenmemiş.</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="gorsel" class="form-label">Yeni Görsel Yükle (Opsiyonel):</label>
+                            <input type="file" name="gorsel" id="gorsel" class="form-control mb-2" accept="image/*">
+                            <button type="button" id="kamerayiAcBtn" class="btn btn-info-custom btn-sm">Kamera ile
+                                Çek</button>
+                        </div>
+                    </div>
+
+                    <div id="kamera-alani">
+                        <video id="video" width="640" height="480" autoplay style="width: 100%; height: auto;"></video>
+                        <canvas id="canvas" width="640" height="480"
+                            style="display: none; width: 100%; height: auto;"></canvas>
+                        <img id="photo" alt="Çekilen Fotoğraf" style="display: none;">
+                        <input type="hidden" name="gorsel_base64" id="gorselBase64">
+                        <div class="mt-3 d-flex justify-content-center">
+                            <button type="button" id="fotografCekBtn" class="btn btn-primary-custom me-2">Fotoğraf
+                                Çek</button>
+                            <button type="button" id="yenidenCekBtn" class="btn btn-secondary-custom me-2"
+                                style="display:none;">Yeniden Çek</button>
+                            <button type="button" id="kamerayiKapatBtn" class="btn btn-danger-custom">Kamerayı
+                                Kapat</button>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <label class="form-label">Değişiklik Geçmişi:</label>
+                            <div>
+                                {% if barcode_change_history %}
+                                <span class="history-link" data-history="{{ barcode_change_history }}" {# Zaten JSON
+                                    string #} onclick="showHistoryModal(this);">Geçmişi Gör ({{ barcode_change_history |
+                                    from_json | length }})</span>
+                                {% else %}
+                                <p class="text-muted">Bu kayıtta barkod değişikliği geçmişi bulunmamaktadır.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success-custom">Kaydı Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="historyModalLabel">Barkod Değişiklik Geçmişi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="historyList" class="list-group">
+                        <!-- History items will be inserted here by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const urunKategorileri = {{ URUN_KATEGORILERI | tojson }};
+        const arizaTuruSecenekleriDict = {{ ARIZA_TURU_SECENEKLERI_DICT | tojson }};
+
+        const arizaTuruSelect = document.getElementById('arizaTuruSelect');
+        const digerArizaAciklamaDiv = document.getElementById('digerArizaAciklamaDiv');
+        const digerArizaAciklamaTextarea = document.getElementById('digerArizaAciklama');
+        const dynamicBarcodeFieldsDiv = document.getElementById('dynamic-barcode-fields-ekle');
+
+        const kamerayiAcBtn = document.getElementById('kamerayiAcBtn');
+        const kamerayiKapatBtn = document.getElementById('kamerayiKapatBtn');
+        const fotografCekBtn = document.getElementById('fotografCekBtn');
+        const yenidenCekBtn = document.getElementById('yenidenCekBtn');
+        const kameraAlani = document.getElementById('kamera-alani');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const photo = document.getElementById('photo');
+        const gorselBase64Input = document.getElementById('gorselBase64');
+        let stream;
+
+        // Fonksiyon: Kamera açar
+        async function kamerayiAc() {
+            kameraAlani.style.display = 'block';
+            video.style.display = 'block';
+            canvas.style.display = 'none';
+            photo.style.display = 'none';
+            fotografCekBtn.style.display = 'inline-block';
+            yenidenCekBtn.style.display = 'none';
+            gorselBase64Input.value = ''; // Önceki görseli temizle
+
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); // Arka kamera tercih
+                video.srcObject = stream;
+            } catch (err) {
+                console.error("Kamera erişimi reddedildi veya cihazda kamera yok: ", err);
+                // alert yerine daha nazik bir mesaj kutusu kullanın
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                alertDiv.innerHTML = `
+                    Kamera erişimi reddedildi veya cihazda kamera bulunamadı. Lütfen tarayıcı ayarlarınızdan kamera iznini kontrol edin.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                document.querySelector('.container').prepend(alertDiv); // Sayfanın başına ekle
+                kameraAlani.style.display = 'none'; // Kamera alanı gizle
+            }
+        }
+
+        // Fonksiyon: Kamera kapatır
+        function kamerayiKapat() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            kameraAlani.style.display = 'none';
+            video.srcObject = null;
+            photo.src = '';
+        }
+
+        // Fonksiyon: Fotoğraf çeker
+        function fotografCek() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            const data = canvas.toDataURL('image/jpeg', 0.8); // JPEG formatında ve kalitede
+            photo.setAttribute('src', data);
+            gorselBase64Input.value = data; // Base64 verisini inputa kaydet
+
+            video.style.display = 'none';
+            photo.style.display = 'block';
+            fotografCekBtn.style.display = 'none';
+            yenidenCekBtn.style.display = 'inline-block';
+        }
+
+        // Fonksiyon: Yeniden fotoğraf çekmek için kamerayı tekrar açar
+        function yenidenCek() {
+            video.style.display = 'block';
+            photo.style.display = 'none';
+            fotografCekBtn.style.display = 'inline-block';
+            yenidenCekBtn.style.display = 'none';
+            gorselBase64Input.value = ''; // Base64 verisini temizle
+        }
+
+        // Event Listener: Arıza türü değiştiğinde "Diğer Açıklama" alanını göster/gizle
+        arizaTuruSelect?.addEventListener('change', () => {
+            if (arizaTuruSelect.value === 'Diğer') {
+                digerArizaAciklamaDiv.style.display = 'block';
+                digerArizaAciklamaTextarea.setAttribute('required', 'required'); // Zorunlu yap
+            } else {
+                digerArizaAciklamaDiv.style.display = 'none';
+                digerArizaAciklamaTextarea.removeAttribute('required'); // Zorunluluğu kaldır
+                digerArizaAciklamaTextarea.value = ''; // İçeriği temizle
+            }
+        });
+
+        // Kamera butonları dinleyicileri
+        kamerayiAcBtn?.addEventListener('click', kamerayiAc);
+        fotografCekBtn?.addEventListener('click', fotografCek);
+        kamerayiKapatBtn?.addEventListener('click', kamerayiKapat);
+        yenidenCekBtn?.addEventListener('click', yenidenCek);
+
+        // Barkod inputlarına Enter tuşu dinleyicisi ekleyen fonksiyon
+        function addBarcodeInputListeners() {
+            const barcodeInputs = document.querySelectorAll('#dynamic-barcode-fields-ekle .barcode-input');
+            barcodeInputs.forEach(input => {
+                input.removeEventListener('keydown', preventEnterSubmit); // Önceki dinleyiciyi kaldır
+                input.addEventListener('keydown', preventEnterSubmit); // Yeni dinleyiciyi ekle
+            });
+        }
+
+        // Enter tuşuna basıldığında formun gönderilmesini engelleyen fonksiyon
+        function preventEnterSubmit(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const inputs = Array.from(document.querySelectorAll('#dynamic-barcode-fields-ekle .barcode-input'));
+                const currentIndex = inputs.indexOf(event.target);
+                if (currentIndex > -1 && currentIndex < inputs.length - 1) {
+                    inputs[currentIndex + 1].focus();
+                } else {
+                    // Son inputtan sonra açıklama alanına odaklan
+                    document.querySelector('textarea[name="diger_ariza_aciklama"]').focus();
+                }
+            }
+        }
+
+        // Fonksiyon: Değişiklik geçmişi modalını açar
+        function showHistoryModal(clickedElement) {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = ''; // Önceki içeriği temizle
+
+            // HTML'den gelen dizeyi URL kodlamasından çıkar
+            const historyJsonString = decodeURIComponent(clickedElement.dataset.history);
+            console.log("Raw history JSON string:", historyJsonString); // Hata ayıklama için konsola yazdır
+
+            let historyData = [];
+            try {
+                // historyJsonString boş veya null ise varsayılan olarak boş bir dizi kullan
+                historyData = JSON.parse(historyJsonString || '[]');
+            } catch (e) {
+                console.error("Error parsing history JSON:", e);
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item text-danger';
+                listItem.textContent = 'Geçmiş verileri yüklenirken bir hata oluştu. Detaylar için konsolu kontrol edin.';
+                historyList.appendChild(listItem);
+                new bootstrap.Modal(document.getElementById('historyModal')).show();
+                return;
+            }
+
+            if (historyData.length > 0) {
+                historyData.forEach(entry => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'list-group-item';
+                    listItem.innerHTML = `
+                        <strong>Alan:</strong> ${entry.field_name}<br>
+                        <strong>Eski Değer:</strong> ${entry.old_value || '-'}<br>
+                        <strong>Yeni Değer:</strong> ${entry.new_value || '-'}<br>
+                        <small class="text-muted">Değişiklik Tarihi: ${entry.timestamp} | Yapan: ${entry.changed_by}</small>
+                    `;
+                    historyList.appendChild(listItem);
+                });
+            } else {
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item text-muted';
+                listItem.textContent = 'Bu kayıtta barkod değişikliği geçmişi bulunmamaktadır.';
+                historyList.appendChild(listItem);
+            }
+
+            new bootstrap.Modal(document.getElementById('historyModal')).show();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            addBarcodeInputListeners();
+            // Sayfa yüklendiğinde arıza türü seçimine göre diğer açıklama alanını göster/gizle
+            if (arizaTuruSelect.value === 'Diğer') {
+                digerArizaAciklamaDiv.style.display = 'block';
+                digerArizaAciklamaTextarea.setAttribute('required', 'required');
+            }
+        });
+    </script>
+</body>
+
+</html>
